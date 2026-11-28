@@ -20,9 +20,9 @@ modules or repositories, concurrency or distributed state, a failure with an
 unknown cause, and a task a cheaper agent has failed review more than twice:
 rework there costs more than the strong model would have. The PM records in
 one line in the issue or brief which of these cases applies: an unstated choice
-drifts upward and is never checked. The roster's Model
-column holds the role's default; the brief and the round-close line hold the
-task's choice, which a roster alone would hide.
+drifts upward and is never checked. The roster's Model column holds the role's
+default; the brief and the round-close line hold the task's choice, which a
+roster alone would hide.
 
 Review stays on the strongest, the only check left on a design mistake or a
 repeated failure; QA runs below it, filing evidence the PM triages. Subagent
@@ -41,11 +41,13 @@ fails review a third time moves to the strongest, not back to the cheaper.
 A session serves one issue, its PR and reviews. It ends at merge or at the
 user's context budget, read by the PM from usage. One past the budget still
 finishes a review round of up to two findings: a fresh session re-reads its
-whole context to fix a missing control. After a usage limit lifts, the PM resumes agents a
-few at a time in priority order, not all at once: each re-reads its whole
-context first, so all at once spends the new budget before any work is done. The next issue starts fresh from a
+whole context to fix a missing control. The next issue starts fresh from a
 **role note**: the brief has each session end its completion report with one
 (1-2k tokens: structure learnt, pitfalls, state), the PM posts it as a roster
 issue comment, and the next brief says to read the latest first. QA writes
 none. Host agent memory is unused: it dies with a worktree or spans projects;
 the role note is the record.
+
+After a usage limit lifts, the PM resumes agents a few at a time in priority
+order, not all at once: each re-reads its whole context first, so all at once
+spends the new budget before any work is done.
