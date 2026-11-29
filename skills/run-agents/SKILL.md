@@ -3,7 +3,7 @@ name: run-agents
 description: Runs the PM's role agents on the model that fits the work — the strongest for the PM and the final review, a role agent's model picked by the task. Use when the PM, following plan-work, dispatches a round, chooses a role's model, starts, commands or retires a role's agent, or hands a fresh session its role note.
 license: Apache-2.0
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 
 # Run agents
@@ -47,6 +47,12 @@ whole context to fix a missing control. The next issue starts fresh from a
 issue comment, and the next brief says to read the latest first. QA writes
 none. Host agent memory is unused: it dies with a worktree or spans projects;
 the role note is the record.
+
+The temporary-file rule of `do-task` binds the PM and every agent it starts:
+scratch files go only in the session's temporary directory or an ignored folder
+in the worktree. An agent's lasting records (notes, memory) go only in the place
+set aside for that agent, never in a project's folder or the user's home: files
+there outlive the worktree, and nothing removes them.
 
 After a usage limit lifts, the PM resumes agents a few at a time in priority
 order, not all at once: each re-reads its whole context first, so all at once
