@@ -3,7 +3,7 @@ name: do-task
 description: Implements an assigned task on a task branch per the project's conventions and delivers it as a PR. Use when you are the worker handed an issue or brief to implement, deliver, or fix after review.
 license: Apache-2.0
 metadata:
-  version: "1.3.0"
+  version: "1.2.0"
 ---
 
 # Do a task
@@ -41,8 +41,6 @@ Each call re-reads your whole context, so call count, not command count, drives 
 Write or update tests as the project's convention requires. Unless deferred (Delivering 1), see each test you add or change fail with the behaviour broken or your change reverted, and show it in the PR or report: a reviewer broke one worker's change three ways and its tests stayed green.
 
 Post progress at checkpoints through your dispatch channel; once the PR is open, mark the work in review.
-
-Record findings (paths, decisions, value locations, what remains) as a comment on the issue as you learn them, not only at the end, so a compaction or a stop loses nothing.
 
 ## Delivering
 
