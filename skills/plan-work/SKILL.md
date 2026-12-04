@@ -134,8 +134,8 @@ session splits the state and its cleanup removes live work (see The roster).
 ```
 
 1. **Split** an issue an agent cannot finish without its context being
-   compacted, since after compaction it re-discovers what it had learnt, at
-   full cost each time, or that bundles independently deliverable problems.
+   compacted, or that bundles independently deliverable problems: after
+   compaction an agent re-discovers what it had learnt, at full cost each time.
 3. **Contested names.** Assign at dispatch anything two agents could both
    claim: a branch, a number, a port. Give whatever an agent starts outside its
    worktree, such as a container or a long job, a name carrying the issue
