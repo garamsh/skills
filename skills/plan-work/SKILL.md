@@ -3,7 +3,7 @@ name: plan-work
 description: Plans the PM's work. Keeps the issue backlog small enough to schedule from (searches before filing, merges issues whose target paths overlap, closes with a reason). Keeps a standing role per code area on a pinned roster issue, each implementation role owning a disjoint scope of paths. Assigns issues to roles with a brief, each issue to a fresh session briefed with the role's latest note. Use when the PM is about to file, triage, groom or close issues, choose the next round, assign or parallelise work, plan a round, write a brief, create or redraw a role, handle an agent needing paths outside its scope, recover after a restart, or retire an agent.
 license: Apache-2.0
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
 ---
 
 # Plan work
@@ -133,8 +133,9 @@ session splits the state and its cleanup removes live work (see The roster).
 - [ ] 9. Account in the round-close comment; retire on a trigger
 ```
 
-1. **Split** an issue an agent cannot finish in one fresh context, or that
-   bundles independently deliverable problems.
+1. **Split** an issue an agent cannot finish without its context being
+   compacted, or that bundles independently deliverable problems: after
+   compaction an agent re-discovers what it had learnt, at full cost each time.
 3. **Contested names.** Assign at dispatch anything two agents could both
    claim: a branch, a number, a port. Give whatever an agent starts outside its
    worktree, such as a container or a long job, a name carrying the issue
@@ -142,6 +143,9 @@ session splits the state and its cleanup removes live work (see The roster).
 4. **The brief carries what the issue does not:**
    - what changed since the issue was written; the default branch's tip to
      start from;
+   - the facts already found that the task needs: file paths, decisions taken
+     and where the values live, so the agent starts from them instead of
+     searching;
    - the convention files that govern the target paths, which the agent reads
      in full, and the target paths, which it reads by range; no architecture
      document or decision record the task does not name;
