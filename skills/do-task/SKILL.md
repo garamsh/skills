@@ -3,7 +3,7 @@ name: do-task
 description: Implements an assigned task on a task branch per the project's conventions and delivers it as a PR. Use when you are the worker handed an issue or brief to implement, deliver, or fix after review.
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Do a task
@@ -31,6 +31,12 @@ Keep the diff surgical: no drive-by refactors, reformatting or unrequested featu
 Write files with the host's editing tools, not shell scripts: a host may stop a script at a permission prompt, stalling an unattended round.
 
 Keep temporary files (logs, drafts of PR or issue bodies, scratch output) only in the session's temporary directory or in a folder inside your worktree that the repository ignores, and create nothing else outside the worktree, neither beside the checkout nor in the user's home: files outside the worktree outlive it, and nothing removes them.
+
+Each call re-reads your whole context, so call count, not command count, drives cost:
+
+- Put checks or reads that do not need each other's results in one call (one command line, or parallel tool calls where the host allows them): one call each pays for the context again every time.
+- Read only the lines you need of a long output (its tail and exit code, or a filter): read whole, it stays in the context every later call re-reads.
+- Wait with one blocking command that returns when the thing is done or times out, never a loop of short sleeps and re-checks: each re-check is another paid call.
 
 Write or update tests as the project's convention requires. Unless deferred (Delivering 1), see each test you add or change fail with the behaviour broken or your change reverted, and show it in the PR or report: a reviewer broke one worker's change three ways and its tests stayed green.
 
