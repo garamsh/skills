@@ -20,7 +20,7 @@ case. Growth is the user's decision, and a grant needs no offset: #256
 `review-architecture` ≤ 900 words; #263 `meet-deadline` ≤ 500, `delegate-goal`
 ≤ 650; #266 `review-craft` ≤ 700; #284 `run-agents` ≤ 354; #296 `plan-work` ≤
 1681; #300 `decide-or-escalate`
-≤ 224; #302 `do-task` ≤ 577, `run-agents` ≤ 584.
+≤ 224; #302 `run-agents` ≤ 584; #304 `do-task` ≤ 688.
 
 ## Agent definitions — `agents/*.md`
 
