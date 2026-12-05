@@ -3,7 +3,7 @@ name: run-agents
 description: Runs the PM's role agents on the model that fits the work — the strongest for the PM and the final review, a role agent's model picked by the task. Use when the PM, following plan-work, dispatches a round, chooses a role's model, starts, commands or retires a role's agent, or hands a fresh session its role note.
 license: Apache-2.0
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
 ---
 
 # Run agents
@@ -25,10 +25,11 @@ default; the brief and the round-close line hold the task's choice, which a
 roster alone would hide.
 
 Review stays on the strongest, the only check left on a design mistake or a
-repeated failure; QA runs below it, filing evidence the PM triages. Subagent
-inheritance: a host may start subagents on the parent's model (Claude Code
-does); name the chosen one. When the user changes a model, update the roster
-and every brief and scheduled job naming it: agents kept running the old one.
+repeated failure; QA runs below it, filing evidence the PM triages. Always
+name every started agent's model, workers included, cheaper unless listed
+above: a host may reuse the PM's. When the user changes a model, update the
+roster and every brief and scheduled job naming it: agents kept running the
+old one.
 
 On a wrong-direction fix (it fixes something other than what was named, or the
 symptom), and after a second round on a repeated finding, re-scope the brief,
